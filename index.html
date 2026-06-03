@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SkillGapCoach — Know your gaps. Build your path.</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --blue:#2457A6;--blue-dark:#1E4788;--blue-light:#EEF7FF;--blue-soft:#D9ECFF;
+  --teal:#20A99A;--midnight:#151826;--slate:#667085;--mist:#E5E7EB;
+  --cloud:#F8FAFC;--pale:#F2F4F7;--white:#FFFFFF;
+  --amber:#F4B860;--green:#16A34A;--green-light:#ECFDF3;--green-text:#027A48;
+  --red-light:#FEF3F2;--red-text:#B42318;--amber-light:#FFFAEB;--amber-text:#B54708;
+  --linkedin:#0A66C2;
+}
+body{font-family:'Manrope',sans-serif;background:var(--blue-light);min-height:100vh;color:var(--midnight)}
+
+/* ── NAV ── */
+.nav{background:var(--cloud);border-bottom:1px solid var(--mist);padding:0 48px;height:64px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.nav-logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo span{font-size:17px;font-weight:700;color:var(--midnight);letter-spacing:-0.3px}
+.nav-right{display:flex;align-items:center;gap:16px}
+.powered{font-size:13px;color:var(--slate);font-family:'Inter',sans-serif;display:flex;align-items:center;gap:6px}
+.btn-companies{font-family:'Manrope',sans-serif;font-size:13px;font-weight:500;color:var(--blue);border:1.5px solid var(--blue);background:transparent;padding:7px 16px;border-radius:8px;cursor:pointer;transition:all 0.15s}
+.btn-companies:hover{background:var(--blue);color:#fff}
+
+/* ── SCREENS ── */
+.screen{display:none;min-height:calc(100vh - 64px)}
+.screen.active{display:block}
+
+/* ── LANDING ── */
+#landing{padding:80px 48px 48px;display:flex;flex-direction:column;align-items:center;text-align:center}
+#landing h1{font-size:48px;font-weight:800;color:var(--midnight);letter-spacing:-1px;line-height:1.15;max-width:700px;animation:fadeUp 0.6s ease both}
+#landing .subtitle{font-family:'Inter',sans-serif;font-size:18px;color:var(--slate);margin-top:16px;max-width:520px;line-height:1.6;animation:fadeUp 0.6s 0.1s ease both;opacity:0}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:32px;animation:fadeUp 0.6s 0.2s ease both;opacity:0}
+.chip{font-family:'Inter',sans-serif;font-size:14px;color:var(--blue);background:#fff;border:1.5px solid var(--blue-soft);padding:8px 20px;border-radius:20px;cursor:pointer;transition:all 0.15s}
+.chip:hover,.chip.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.or-divider{font-family:'Inter',sans-serif;font-size:12px;color:#98A2B3;margin-top:28px;display:flex;align-items:center;gap:12px;width:100%;max-width:400px;animation:fadeUp 0.6s 0.3s ease both;opacity:0}
+.or-divider::before,.or-divider::after{content:'';flex:1;height:1px;background:var(--blue-soft)}
+.subtle-input{width:100%;max-width:400px;font-family:'Inter',sans-serif;font-size:13px;color:var(--midnight);background:transparent;border:none;border-bottom:1px solid #C8DFF5;padding:8px 0;outline:none;text-align:center;margin-top:4px;animation:fadeUp 0.6s 0.35s ease both;opacity:0}
+.subtle-input::placeholder{color:#B0C8DF}
+.subtle-input:focus{border-bottom-color:var(--blue)}
+.btn-primary-lg{font-family:'Manrope',sans-serif;font-size:15px;font-weight:700;color:#fff;background:var(--blue);border:none;padding:0 36px;height:48px;border-radius:10px;cursor:pointer;margin-top:32px;transition:background 0.15s;animation:fadeUp 0.6s 0.4s ease both;opacity:0}
+.btn-primary-lg:hover{background:var(--blue-dark)}
+.privacy{margin-top:20px;font-family:'Inter',sans-serif;font-size:12px;color:#98A2B3;animation:fadeUp 0.6s 0.45s ease both;opacity:0}
+.privacy a{color:var(--slate);text-decoration:underline;cursor:pointer}
+
+/* ── CV UPLOAD ── */
+#upload .progress-bar{background:var(--mist);height:3px}
+#upload .progress-fill{background:var(--blue);height:3px;width:50%;transition:width 0.4s}
+#upload .progress-label{font-family:'Inter',sans-serif;font-size:12px;color:var(--slate);text-align:center;padding:10px 0 0}
+.upload-main{padding:48px;max-width:960px;margin:0 auto}
+.step-title{font-size:28px;font-weight:800;color:var(--midnight);letter-spacing:-0.5px;margin-bottom:8px}
+.step-sub{font-family:'Inter',sans-serif;font-size:15px;color:var(--slate);margin-bottom:36px}
+.two-col-upload{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.card{background:#fff;border:1.5px solid var(--mist);border-radius:16px;padding:32px}
+.card-title{font-size:16px;font-weight:700;color:var(--midnight);margin-bottom:4px}
+.card-sub{font-family:'Inter',sans-serif;font-size:13px;color:#98A2B3;margin-bottom:24px}
+.upload-zone{border:1.5px dashed #C8DFF5;border-radius:12px;padding:40px 24px;display:flex;flex-direction:column;align-items:center;gap:12px;cursor:pointer;background:#F8FBFF;transition:all 0.15s}
+.upload-zone:hover{border-color:var(--blue);background:var(--blue-light)}
+.upload-icon{width:40px;height:40px;background:var(--blue-light);border-radius:10px;display:flex;align-items:center;justify-content:center}
+.upload-zone p{font-family:'Inter',sans-serif;font-size:14px;color:var(--slate);text-align:center}
+.upload-zone span{font-size:12px;color:#98A2B3;font-family:'Inter',sans-serif}
+.btn-browse{font-family:'Manrope',sans-serif;font-size:13px;font-weight:600;color:var(--blue);background:var(--blue-light);border:1.5px solid var(--blue-soft);padding:8px 20px;border-radius:8px;cursor:pointer;margin-top:4px}
+.selected-role-box{background:var(--cloud);border:1.5px solid var(--mist);border-radius:10px;padding:12px 16px;margin-bottom:8px}
+.selected-role-box span{font-size:14px;font-weight:600;color:var(--blue)}
+.change-role-link{font-family:'Inter',sans-serif;font-size:12px;color:#98A2B3;cursor:pointer;text-decoration:underline;display:flex;justify-content:flex-end;margin-bottom:16px}
+.job-textarea{width:100%;font-family:'Inter',sans-serif;font-size:13px;color:var(--midnight);background:#fff;border:1.5px solid var(--mist);border-radius:10px;padding:14px;resize:none;height:160px;outline:none;line-height:1.6;color-scheme:light}
+.job-textarea::placeholder{color:#C5D4E0}
+.job-textarea:focus{border-color:var(--blue)}
+.cta-row{display:flex;justify-content:center;margin-top:32px}
+.btn-primary{font-family:'Manrope',sans-serif;font-size:15px;font-weight:700;color:#fff;background:var(--blue);border:none;padding:0 48px;height:52px;border-radius:12px;cursor:pointer;transition:background 0.15s}
+.btn-primary:hover{background:var(--blue-dark)}
+
+/* ── LOADING ── */
+#loading{display:none;flex-direction:column;align-items:center;justify-content:center;padding:100px 48px;text-align:center}
+#loading.active{display:flex}
+.spinner{width:56px;height:56px;border:3px solid var(--blue-soft);border-top:3px solid var(--blue);border-radius:50%;animation:spin 1s linear infinite;margin-bottom:32px}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-title{font-size:26px;font-weight:800;color:var(--midnight);letter-spacing:-0.5px;margin-bottom:8px}
+.loading-sub{font-family:'Inter',sans-serif;font-size:15px;color:var(--slate);margin-bottom:48px}
+.steps{display:flex;align-items:center}
+.step{display:flex;flex-direction:column;align-items:center;gap:8px;width:180px}
+.step-dot{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;transition:all 0.3s}
+.step-dot.done{background:var(--teal);color:#fff}
+.step-dot.active{background:var(--blue);color:#fff;animation:pulse 1.5s ease-in-out infinite}
+.step-dot.waiting{background:var(--mist);color:#98A2B3}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.6}}
+.step-label{font-family:'Inter',sans-serif;font-size:13px;color:var(--slate)}
+.step-label.done{color:var(--teal);font-weight:500}
+.step-label.active{color:var(--blue);font-weight:500}
+.step-connector{width:80px;height:2px;background:var(--mist);margin-bottom:20px;transition:background 0.3s}
+.step-connector.done{background:var(--teal)}
+
+/* ── RESULTS ── */
+#results .results-main{padding:40px 48px;max-width:1100px;margin:0 auto}
+.page-title{font-size:26px;font-weight:800;color:var(--midnight);letter-spacing:-0.5px;margin-bottom:4px}
+.page-sub-r{font-family:'Inter',sans-serif;font-size:14px;color:var(--slate);margin-bottom:28px}
+
+/* readiness panel */
+.readiness-panel{background:#fff;border:1.5px solid var(--mist);border-radius:16px;padding:28px;display:grid;grid-template-columns:200px 1fr;gap:32px;align-items:center;margin-bottom:24px}
+.circle-side{display:flex;flex-direction:column;align-items:center;gap:14px}
+.circle-wrap{position:relative;width:140px;height:140px}
+svg.ring{transform:rotate(-90deg)}
+.ring-bg{fill:none;stroke:var(--pale);stroke-width:10}
+.ring-fill{fill:none;stroke:var(--blue);stroke-width:10;stroke-linecap:round;stroke-dasharray:339.3;stroke-dashoffset:339.3;transition:stroke-dashoffset 1.5s cubic-bezier(0.4,0,0.2,1)}
+.circle-label{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center}
+.circle-pct{font-size:32px;font-weight:800;color:var(--midnight);letter-spacing:-1px}
+.circle-sub{font-family:'Inter',sans-serif;font-size:11px;color:#98A2B3;margin-top:2px}
+.match-pills{display:flex;gap:8px}
+.pill{font-family:'Inter',sans-serif;font-size:12px;font-weight:500;padding:5px 14px;border-radius:20px}
+.pill-green{background:var(--green-light);color:var(--green-text)}
+.pill-red{background:var(--red-light);color:var(--red-text)}
+.bar-side{display:flex;flex-direction:column;gap:11px}
+.bar-title{font-size:13px;font-weight:700;color:var(--midnight);margin-bottom:4px}
+.skill-row{display:flex;align-items:center;gap:10px}
+.skill-icon{width:20px;height:20px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.skill-name{font-family:'Inter',sans-serif;font-size:12px;color:#344054;width:100px;flex-shrink:0}
+.skill-bar-bg{flex:1;height:7px;background:var(--pale);border-radius:4px;overflow:hidden}
+.skill-bar-fill{height:7px;border-radius:4px;width:0%;transition:width 1.2s cubic-bezier(0.4,0,0.2,1)}
+.fill-missing{background:#FEE4E2}
+.fill-partial{background:var(--amber)}
+.fill-strong{background:var(--teal)}
+.skill-badge{font-family:'Inter',sans-serif;font-size:10px;font-weight:500;padding:1px 7px;border-radius:8px;white-space:nowrap}
+.badge-missing{background:var(--red-light);color:var(--red-text)}
+.badge-partial{background:var(--amber-light);color:var(--amber-text)}
+.badge-strong{background:var(--green-light);color:var(--green-text)}
+
+/* two col results */
+.two-col-results{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:stretch}
+.left-col{display:flex;flex-direction:column;gap:16px}
+.rcard{background:#fff;border:1.5px solid var(--mist);border-radius:16px;padding:28px}
+.rcard-title{font-size:15px;font-weight:700;color:var(--midnight);margin-bottom:16px}
+.hint-item{font-family:'Inter',sans-serif;font-size:13px;color:#344054;padding:10px 0;border-bottom:1px solid var(--pale);display:flex;align-items:flex-start;gap:10px;line-height:1.5}
+.hint-item:last-child{border-bottom:none}
+.hint-dot{width:6px;height:6px;border-radius:50%;background:var(--amber);flex-shrink:0;margin-top:5px}
+.courses-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.course-card{background:var(--cloud);border:1.5px solid var(--mist);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:5px;transition:border-color 0.15s,transform 0.15s}
+.course-card:hover{border-color:var(--blue-soft);transform:translateY(-2px)}
+.course-card.centered{grid-column:1/-1;max-width:calc(50% - 6px);margin:0 auto;width:100%}
+.course-num{font-family:'Inter',sans-serif;font-size:11px;font-weight:600;color:#98A2B3}
+.course-name{font-size:13px;font-weight:700;color:var(--midnight)}
+.course-meta-t{font-family:'Inter',sans-serif;font-size:11px;color:#98A2B3}
+.course-tag{font-family:'Inter',sans-serif;font-size:10px;font-weight:500;padding:2px 8px;border-radius:8px;display:inline-block;margin-top:2px}
+.tag-free{background:var(--green-light);color:var(--green-text)}
+.tag-paid{background:var(--pale);color:var(--slate)}
+.btn-course{font-family:'Manrope',sans-serif;font-size:11px;font-weight:600;color:var(--blue);background:transparent;border:1.5px solid var(--blue-soft);padding:5px 10px;border-radius:7px;cursor:pointer;margin-top:4px;align-self:flex-start}
+
+/* next card */
+.next-card{background:#fff;border:2px solid var(--blue);border-radius:16px;padding:28px;display:flex;flex-direction:column}
+.next-label{font-family:'Inter',sans-serif;font-size:11px;font-weight:600;color:var(--blue);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:12px}
+.next-title{font-size:17px;font-weight:800;color:var(--midnight);letter-spacing:-0.3px;margin-bottom:4px}
+.next-provider{font-family:'Inter',sans-serif;font-size:13px;color:var(--slate);margin-bottom:16px}
+.impact-box{background:var(--blue-light);border-radius:10px;padding:12px 16px;margin-bottom:16px}
+.impact-box p{font-family:'Inter',sans-serif;font-size:13px;color:var(--blue);line-height:1.5}
+.impact-box span{font-weight:700}
+.next-meta{display:flex;gap:16px;margin-bottom:16px}
+.meta-item{font-family:'Inter',sans-serif;font-size:12px;color:var(--slate)}
+.pop-box{background:var(--cloud);border-radius:10px;padding:14px 16px;margin-bottom:16px}
+.pop-label{font-family:'Inter',sans-serif;font-size:11px;color:#98A2B3;margin-bottom:4px}
+.pop-value{font-size:22px;font-weight:800;color:var(--midnight)}
+.pop-desc{font-family:'Inter',sans-serif;font-size:12px;color:var(--slate);margin-top:4px;line-height:1.4}
+.btn-start{font-family:'Manrope',sans-serif;font-size:14px;font-weight:700;color:#fff;background:var(--blue);border:none;padding:0 24px;height:44px;border-radius:10px;cursor:pointer;width:100%;margin-bottom:10px;transition:background 0.15s}
+.btn-start:hover{background:var(--blue-dark)}
+.btn-linkedin{font-family:'Manrope',sans-serif;font-size:13px;font-weight:600;color:#fff;background:var(--linkedin);border:none;padding:0 24px;height:40px;border-radius:10px;cursor:pointer;width:100%;margin-bottom:8px;display:flex;align-items:center;justify-content:center;gap:8px;transition:opacity 0.15s}
+.btn-linkedin:hover{opacity:0.9}
+.btn-sec{font-family:'Manrope',sans-serif;font-size:13px;font-weight:500;color:var(--slate);background:transparent;border:1.5px solid var(--mist);padding:0 24px;height:38px;border-radius:10px;cursor:pointer;width:100%;margin-bottom:8px;transition:background 0.15s}
+.btn-sec:hover{background:var(--cloud)}
+.divider-line{border:none;border-top:1px solid var(--pale);margin:16px 0}
+.footer-note{font-family:'Inter',sans-serif;font-size:11px;color:#98A2B3;text-align:center;margin-top:32px;padding-bottom:32px}
+.footer-note a{color:var(--slate);text-decoration:underline;cursor:pointer}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(16px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.animate-in{animation:fadeUp 0.5s ease both}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a class="nav-logo" href="#" onclick="showScreen('landing')">
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="14" fill="#151826"/><path d="M7 18L11 13L15 16L21 9" stroke="#20A99A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><circle cx="21" cy="9" r="2" fill="#20A99A"/></svg>
+    <span>SkillGapCoach</span>
+  </a>
+  <div class="nav-right">
+    <div class="powered"><span>Powered by</span><span style="font-weight:600;color:#344054" id="companyName">[Company]</span></div>
+    <button class="btn-companies">For companies</button>
+  </div>
+</nav>
+
+<!-- SCREEN 1: LANDING -->
+<div id="landing" class="screen active">
+  <h1>Know your gaps.<br>Build your path.</h1>
+  <p class="subtitle">Select a target role or paste a job posting to get started.</p>
+  <div class="chips" id="chips">
+    <div class="chip active" onclick="selectChip(this)">Data Analyst</div>
+    <div class="chip" onclick="selectChip(this)">UX Designer</div>
+    <div class="chip" onclick="selectChip(this)">Product Manager</div>
+    <div class="chip" onclick="selectChip(this)">Software Engineer</div>
+    <div class="chip" onclick="selectChip(this)">Data Scientist</div>
+    <div class="chip" onclick="selectChip(this)">Business Analyst</div>
+  </div>
+  <div class="or-divider">or</div>
+  <input class="subtle-input" placeholder="paste a job posting URL or description" id="jobInputLanding"/>
+  <button class="btn-primary-lg" onclick="showScreen('upload')">Start analysis →</button>
+  <p class="privacy">Your data is processed securely and never stored. <a>GDPR privacy policy →</a></p>
+</div>
+
+<!-- SCREEN 2: CV UPLOAD -->
+<div id="upload" class="screen">
+  <div class="progress-bar"><div class="progress-fill"></div></div>
+  <p class="progress-label">Step 1 of 2 — Upload your CV and confirm your target role</p>
+  <div class="upload-main">
+    <h2 class="step-title">Let's analyse your profile</h2>
+    <p class="step-sub">Upload your CV and we'll compare it against the role you selected.</p>
+    <div class="two-col-upload">
+      <div class="card">
+        <p class="card-title">Your CV</p>
+        <p class="card-sub">PDF or DOCX · max 5MB</p>
+        <div class="upload-zone" id="dropzone" onclick="document.getElementById('fileInput').click()">
+          <div class="upload-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#2457A6" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+          </div>
+          <p id="dropText">Drop your CV here</p>
+          <span id="dropSub">or click to browse</span>
+          <button class="btn-browse" onclick="event.stopPropagation()">Browse file</button>
+        </div>
+        <input type="file" id="fileInput" accept=".pdf,.docx" style="display:none" onchange="handleFile(this)"/>
+      </div>
+      <div class="card">
+        <p class="card-title">Target role</p>
+        <p class="card-sub">Based on your selection</p>
+        <div class="selected-role-box"><span id="selectedRoleDisplay">Data Analyst</span></div>
+        <a class="change-role-link" onclick="showScreen('landing')">Change role →</a>
+        <textarea class="job-textarea" placeholder="Paste the full job description here for a more accurate analysis..."></textarea>
+      </div>
+    </div>
+    <div class="cta-row">
+      <button class="btn-primary" onclick="startLoading()">Analyse my profile →</button>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 3: LOADING -->
+<div id="loading" class="screen">
+  <div class="spinner"></div>
+  <h2 class="loading-title">Analysing your profile…</h2>
+  <p class="loading-sub">This takes about 10–15 seconds. We're comparing your CV against the role requirements.</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-dot done" id="s1">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+      </div>
+      <span class="step-label done">CV extracted</span>
+    </div>
+    <div class="step-connector done" id="c1"></div>
+    <div class="step">
+      <div class="step-dot active" id="s2">2</div>
+      <span class="step-label active" id="sl2">Matching skills</span>
+    </div>
+    <div class="step-connector" id="c2"></div>
+    <div class="step">
+      <div class="step-dot waiting" id="s3">3</div>
+      <span class="step-label" id="sl3">Ranking gaps</span>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN 4: RESULTS -->
+<div id="results" class="screen">
+  <div class="results-main">
+    <h2 class="page-title">Your skill gap report</h2>
+    <p class="page-sub-r">Anna M. · <span id="resultsRole">Data Analyst</span> · Analysed just now</p>
+
+    <!-- Readiness Panel -->
+    <div class="readiness-panel">
+      <div class="circle-side">
+        <div class="circle-wrap">
+          <svg class="ring" width="140" height="140" viewBox="0 0 120 120">
+            <circle class="ring-bg" cx="60" cy="60" r="54"/>
+            <circle class="ring-fill" id="ringFill" cx="60" cy="60" r="54"/>
+          </svg>
+          <div class="circle-label">
+            <div class="circle-pct" id="pctLabel">0%</div>
+            <div class="circle-sub">readiness</div>
+          </div>
+        </div>
+        <div class="match-pills">
+          <span class="pill pill-green">7 matched</span>
+          <span class="pill pill-red">5 gaps</span>
+        </div>
+      </div>
+      <div class="bar-side">
+        <p class="bar-title">Skill breakdown</p>
+        <div class="skill-row">
+          <div class="skill-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#B42318" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div>
+          <span class="skill-name">SQL</span><div class="skill-bar-bg"><div class="skill-bar-fill fill-missing" data-width="4"></div></div><span class="skill-badge badge-missing">Missing</span>
+        </div>
+        <div class="skill-row">
+          <div class="skill-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#B42318" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+          <span class="skill-name">Tableau</span><div class="skill-bar-bg"><div class="skill-bar-fill fill-missing" data-width="4"></div></div><span class="skill-badge badge-missing">Missing</span>
+        </div>
+        <div class="skill-row">
+          <div class="skill-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#B54708" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div>
+          <span class="skill-name">Statistics</span><div class="skill-bar-bg"><div class="skill-bar-fill fill-partial" data-width="30"></div></div><span class="skill-badge badge-partial">Partial</span>
+        </div>
+        <div class="skill-row">
+          <div class="skill-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#B54708" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg></div>
+          <span class="skill-name">Excel</span><div class="skill-bar-bg"><div class="skill-bar-fill fill-partial" data-width="55"></div></div><span class="skill-badge badge-partial">Partial</span>
+        </div>
+        <div class="skill-row">
+          <div class="skill-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#20A99A" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+          <span class="skill-name">Python</span><div class="skill-bar-bg"><div class="skill-bar-fill fill-strong" data-width="85"></div></div><span class="skill-badge badge-strong">Strong</span>
+        </div>
+        <div class="skill-row">
+          <div class="skill-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#20A99A" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <span class="skill-name">Communication</span><div class="skill-bar-bg"><div class="skill-bar-fill fill-strong" data-width="100"></div></div><span class="skill-badge badge-strong">Strong</span>
+        </div>
+        <div class="skill-row">
+          <div class="skill-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#20A99A" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+          <span class="skill-name">Data Cleaning</span><div class="skill-bar-bg"><div class="skill-bar-fill fill-strong" data-width="85"></div></div><span class="skill-badge badge-strong">Strong</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Two col -->
+    <div class="two-col-results">
+      <div class="left-col">
+        <div class="rcard">
+          <p class="rcard-title">CV improvement hints</p>
+          <div class="hint-item"><div class="hint-dot"></div><span>Your Python section lacks measurable outcomes — add specific project results or metrics.</span></div>
+          <div class="hint-item"><div class="hint-dot"></div><span>Excel experience is mentioned but not evidenced — describe the scale or complexity of work done.</span></div>
+          <div class="hint-item"><div class="hint-dot"></div><span>Statistics background is vague — specify tools used (e.g. R, SPSS) or relevant coursework.</span></div>
+        </div>
+        <div class="rcard" style="flex:1">
+          <p class="rcard-title">More courses to explore</p>
+          <div class="courses-grid">
+            <div class="course-card"><span class="course-num">01</span><span class="course-name">Tableau Basics</span><span class="course-meta-t">Udemy · 12 hrs</span><span class="course-tag tag-free">Free</span><button class="btn-course">View →</button></div>
+            <div class="course-card"><span class="course-num">02</span><span class="course-name">Statistics 101</span><span class="course-meta-t">edX · 8 hrs</span><span class="course-tag tag-free">Free audit</span><button class="btn-course">View →</button></div>
+            <div class="course-card"><span class="course-num">03</span><span class="course-name">Data Visualization</span><span class="course-meta-t">Coursera · 10 hrs</span><span class="course-tag tag-paid">Paid</span><button class="btn-course">View →</button></div>
+            <div class="course-card"><span class="course-num">04</span><span class="course-name">Excel for Analysts</span><span class="course-meta-t">LinkedIn · 6 hrs</span><span class="course-tag tag-free">Free trial</span><button class="btn-course">View →</button></div>
+            <div class="course-card centered"><span class="course-num">05</span><span class="course-name">Applied Statistics</span><span class="course-meta-t">Khan Academy</span><span class="course-tag tag-free">Free</span><button class="btn-course">View →</button></div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="next-card">
+          <p class="next-label">Recommended next step</p>
+          <p class="next-title">SQL for Data Analysis</p>
+          <p class="next-provider">Coursera · ~20 hrs · Free audit available</p>
+          <div class="impact-box"><p>Closing this gap raises your readiness from <span>60% → 80%+</span></p></div>
+          <div class="next-meta">
+            <span class="meta-item">~4–6 weeks</span>
+            <span class="meta-item">Free audit</span>
+          </div>
+          <div class="pop-box">
+            <p class="pop-label">Popularity</p>
+            <p class="pop-value">0.8 <span style="font-size:13px;font-weight:400;color:#667085">/ 1.0</span></p>
+            <p class="pop-desc">SQL is one of the most in-demand skills for Data Analyst roles in Germany.</p>
+          </div>
+          <button class="btn-start">Start learning →</button>
+          <button class="btn-linkedin">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            Find Jobs on LinkedIn
+          </button>
+          <button class="btn-linkedin">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#fff"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+            Find Connections on LinkedIn
+          </button>
+          <hr class="divider-line"/>
+          <button class="btn-sec">Download report (PDF)</button>
+          <button class="btn-sec">Share with recruiter</button>
+          <button class="btn-sec">Set re-apply reminder →</button>
+          <hr class="divider-line"/>
+          <button class="btn-sec" onclick="showScreen('landing')">Analyse another role →</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="footer-note">Your data will be deleted at the end of this session · <a>GDPR privacy policy →</a></p>
+  </div>
+</div>
+
+<script>
+let selectedRole = 'Data Analyst';
+
+function showScreen(id){
+  document.querySelectorAll('.screen').forEach(s=>{
+    s.classList.remove('active');
+    s.style.display = '';
+  });
+  const el = document.getElementById(id);
+  el.classList.add('active');
+  if(id === 'loading') el.style.display = 'flex';
+  window.scrollTo(0,0);
+}
+
+function selectChip(el){
+  document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  selectedRole = el.textContent;
+  document.getElementById('selectedRoleDisplay').textContent = selectedRole;
+  document.getElementById('resultsRole').textContent = selectedRole;
+}
+
+function handleFile(input){
+  if(input.files && input.files[0]){
+    const name = input.files[0].name;
+    document.getElementById('dropText').textContent = name;
+    document.getElementById('dropSub').textContent = 'Ready to analyse';
+    const dz = document.getElementById('dropzone');
+    dz.style.borderColor = '#20A99A';
+    dz.style.background = '#F0FBF7';
+  }
+}
+
+const dz = document.getElementById('dropzone');
+dz.addEventListener('dragover', e=>{e.preventDefault();dz.style.borderColor='#2457A6'});
+dz.addEventListener('dragleave', ()=>dz.style.borderColor='#C8DFF5');
+dz.addEventListener('drop', e=>{
+  e.preventDefault();
+  const f = e.dataTransfer.files[0];
+  if(f){
+    document.getElementById('dropText').textContent = f.name;
+    document.getElementById('dropSub').textContent = 'Ready to analyse';
+    dz.style.borderColor='#20A99A';
+    dz.style.background='#F0FBF7';
+  }
+});
+
+function startLoading(){
+  showScreen('loading');
+  // Step 2 → 3 animation
+  setTimeout(()=>{
+    document.getElementById('s2').className = 'step-dot done';
+    document.getElementById('s2').innerHTML = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>';
+    document.getElementById('sl2').className = 'step-label done';
+    document.getElementById('c2').className = 'step-connector done';
+    document.getElementById('s3').className = 'step-dot active';
+    document.getElementById('sl3').className = 'step-label active';
+  }, 1500);
+  // Go to results
+  setTimeout(()=>{ showScreen('results'); animateResults(); }, 3200);
+}
+
+function animateResults(){
+  // Animate ring
+  setTimeout(()=>{
+    const target = 339.3 * (1 - 0.60);
+    document.getElementById('ringFill').style.strokeDashoffset = target;
+    // Count up
+    let count = 0;
+    const interval = setInterval(()=>{
+      count++;
+      document.getElementById('pctLabel').textContent = count + '%';
+      if(count >= 60) clearInterval(interval);
+    }, 25);
+  }, 300);
+  // Animate bars
+  setTimeout(()=>{
+    document.querySelectorAll('.skill-bar-fill').forEach((bar, i)=>{
+      setTimeout(()=>{
+        bar.style.width = bar.dataset.width + '%';
+      }, i * 120);
+    });
+  }, 400);
+}
+</script>
+</body>
+</html>
